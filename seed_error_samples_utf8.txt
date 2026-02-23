@@ -1,0 +1,92 @@
+﻿
+> api@0.0.1 seed
+> ts-node -r tsconfig-paths/register src/database/seed.ts
+
+[dotenv@17.2.3] injecting env (5) from .env -- tip: ≡ƒöæ add access controls to secrets: https://dotenvx.com/ops
+--- Connecting to Database (localhost:9001) ---
+Database connected successfully.
+--- Seeding Users and Roles ---
+Checking roles...
+--- Seeding Product Types and Products ---
+--- Seeding Orders and Order Details ---
+node.exe : 
+At C:\Program Files\nodejs\npm.ps1:29 char:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Γ¥î Seeding failed:
+QueryFailedError: invalid input syntax for type bigint: "REC-1771041484998-1"
+    at PostgresQueryRunner.query (D:\API\api\node_modules\typeorm\src\driver\postgres\PostgresQueryRunner.ts:325:19)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async InsertQueryBuilder.execute (D:\API\api\node_modules\src\query-builder\InsertQueryBuilder.ts:164:33)
+    at async SubjectExecutor.executeInsertOperations (D:\API\api\node_modules\src\persistence\SubjectExecutor.ts:435:42)
+    at async SubjectExecutor.execute (D:\API\api\node_modules\src\persistence\SubjectExecutor.ts:137:9)
+    at async EntityPersistExecutor.execute (D:\API\api\node_modules\src\persistence\EntityPersistExecutor.ts:182:21)
+    at async Function.seed (D:\API\api\src\database\seeds\order.seeder.ts:29:40)
+    at async run (D:\API\api\src\database\seed.ts:49:9) {
+  query: 'INSERT INTO "order"("cashier_id", "receipt_number", "total_price", "ordered_at", "platform", "created_at", "updated_at") VALUES ($1, $2, DEFAULT, $3, $4, DEFAULT, DEFAULT) RETURNING "id", "ordered_at", "platform", "created_at", "updated_at"',
+  parameters: [ 1, 'REC-1771041484998-1', '2026-02-14', 'Web' ],
+  driverError: error: invalid input syntax for type bigint: "REC-1771041484998-1"
+      at D:\API\api\node_modules\pg\lib\client.js:624:17
+      at processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async PostgresQueryRunner.query (D:\API\api\node_modules\typeorm\src\driver\postgres\PostgresQueryRunner.ts:254:25)
+      at async InsertQueryBuilder.execute (D:\API\api\node_modules\src\query-builder\InsertQueryBuilder.ts:164:33)
+      at async SubjectExecutor.executeInsertOperations (D:\API\api\node_modules\src\persistence\SubjectExecutor.ts:435:42)
+      at async SubjectExecutor.execute (D:\API\api\node_modules\src\persistence\SubjectExecutor.ts:137:9)
+      at async EntityPersistExecutor.execute (D:\API\api\node_modules\src\persistence\EntityPersistExecutor.ts:182:21)
+      at async Function.seed (D:\API\api\src\database\seeds\order.seeder.ts:29:40)
+      at async run (D:\API\api\src\database\seed.ts:49:9) {
+    length: 156,
+    severity: 'ERROR',
+    code: '22P02',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: "unnamed portal parameter $2 = '...'",
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'numutils.c',
+    line: '316',
+    routine: 'pg_strtoint64'
+  },
+  length: 156,
+  severity: 'ERROR',
+  code: '22P02',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: "unnamed portal parameter $2 = '...'",
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'numutils.c',
+  line: '316',
+  routine: 'pg_strtoint64'
+}
+QueryFailedError: invalid input syntax for type bigint: 
+"REC-1771041484998-1"
+    at PostgresQueryRunner.query (D:\API\api\node_modules\typeorm\src\driv
+er\postgres\PostgresQueryRunner.ts:325:19)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async InsertQueryBuilder.execute 
+(D:\API\api\node_modules\src\query-builder\InsertQueryBuilder.ts:164:33)
+    at async SubjectExecutor.executeInsertOperations 
+(D:\API\api\node_modules\src\persistence\SubjectExecutor.ts:435:42)
+    at async SubjectExecutor.execute 
+(D:\API\api\node_modules\src\persistence\SubjectExecutor.ts:137:9)
+    at async EntityPersistExecutor.execute 
+(D:\API\api\node_modules\src\persistence\EntityPersistExecutor.ts:182:21)
+    at async Function.seed 
+(D:\API\api\src\database\seeds\order.seeder.ts:29:40)
+    at async run (D:\API\api\src\database\seed.ts:49:9)
